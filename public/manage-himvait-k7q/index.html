@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Himvait Admin</title>
+<style>
+:root{--bg:#f7f3ee;--card:#fff;--ink:#2a2118;--mute:#7a6c5d;--line:#eadfce;--or:#c98b6b;--or2:#f6e6dc;--sg:#6fae8f;--bl:#7589cf;--ok:#2e7d4f;--bad:#b3402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130e;--card:#241d15;--ink:#f6ecdc;--mute:#b8a995;--line:#3b3226;--or2:#3d2d22;--ok:#6fcf97;--bad:#ef8a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17130e;--card:#241d15;--ink:#f6ecdc;--mute:#b8a995;--line:#3b3226;--or2:#3d2d22;--ok:#6fcf97;--bad:#ef8a78;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif;margin:0}
+button,input,select{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.bn{font:700 28px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif}.bn .g{color:var(--sg)}.bn .b{color:var(--bl)}
+.bn small{display:block;font:500 10px -apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-top:4px}
+#lg{min-height:100vh;display:grid;place-items:center;padding:18px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:380px;width:100%}
+.lc label,.fm label{display:block;font-size:15px;color:var(--mute);margin:12px 0 4px}
+input,select{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.pb{background:linear-gradient(135deg,#d49a7a,#b5775a);color:#fff;border:0;border-radius:24px;padding:10px 22px;font-weight:600}
+.gh{background:transparent;border:1.5px solid var(--line);border-radius:24px;padding:7px 16px}
+#app{display:none;min-height:100vh}
+#app.on{display:grid;grid-template-columns:262px 1fr}
+aside{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+aside nav button{text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:10px}
+aside nav button.on{background:var(--or2);font-weight:600}
+main{padding:22px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.top h2{font-size:38px}
+.note{background:var(--or2);border-radius:10px;padding:6px 12px;font-size:15px;color:var(--mute)}
+.sc{display:none}.sc.on{display:block}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st div,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.st b{display:block;font:700 36px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif}.st span{font-size:15px;color:var(--mute)}
+.ch{display:flex;align-items:end;gap:10px;height:120px;margin-top:10px}
+.ch i{flex:1;background:linear-gradient(var(--sg),var(--bl));border-radius:6px 6px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:15px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.tag{border-radius:10px;padding:2px 10px;font-size:14px;font-weight:600}
+.t1{background:#fff0d6;color:#8a5a00}.t2{background:#dcf1e4;color:#1f6b3f}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row .th{width:110px;height:50px;border-radius:8px}
+.row>span{flex:1;min-width:140px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cg .box b{font:700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif;display:block}.cg .box span{color:var(--mute);font-size:15px}
+.rd{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rd input{width:auto;margin-top:5px}
+.tab{display:flex;gap:8px;margin-bottom:12px}.tab button{border:1.5px solid var(--line);background:transparent;border-radius:20px;padding:5px 16px}.tab button.on{background:var(--or2);border-color:var(--or);font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2a2118;color:#fff;padding:10px 20px;border-radius:24px;display:none;z-index:9}
+@media(max-width:760px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside nav{flex-direction:row;overflow-x:auto}aside nav button{white-space:nowrap}}
+.wm{font:700 48px/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;white-space:nowrap;display:inline-block}
+.wm .g,.wm .b{background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shn 5s ease-in-out infinite}
+.wm .g{background-image:linear-gradient(105deg,#6fae8f 38%,#f6d8bd 50%,#6fae8f 62%)}
+.wm .b{background-image:linear-gradient(105deg,#7589cf 38%,#f6d8bd 50%,#7589cf 62%);animation-delay:.3s}
+@keyframes shn{0%{background-position:100% 0}35%,100%{background-position:0% 0}}
+.il{position:relative;display:inline-block}
+.lf{position:absolute;width:.36em;height:.36em;left:50%;top:-.03em;transform:translateX(-25%) rotate(10deg);animation:sway 4s ease-in-out infinite;transform-origin:20% 90%}
+@keyframes sway{50%{transform:translateX(-25%) rotate(-2deg)}}
+.tg{display:block;font:500 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.wm .g,.wm .b,.lf{animation:none;background-position:0 0}}
+aside nav button{font-size:16.5px}.row small{font-size:14px}
+@media(max-width:640px){.wm{font-size:38px}}
+aside .wm{font-size:40px}.lc .wm{font-size:52px}
+textarea{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;min-height:70px}
+.vr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:8px;padding:10px;border:1px solid var(--line);border-radius:10px;align-items:center}
+</style></head><body>
+
+<div id="lg"><div class="lc"><div style="text-align:center"><span class="wm" role="img" aria-label="Himvait"><span class="g">H<span class="il">ı<svg class="lf" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18C1 8 8 1 19 1C19 12 12 19 2 18Z" fill="#6fae8f"/><path d="M4 16L15 5" stroke="#e3f0e8" stroke-width="1.2" fill="none"/></svg></span>m</span><span class="b">va<span class="il">ı<svg class="lf" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18C1 8 8 1 19 1C19 12 12 19 2 18Z" fill="#6fae8f"/><path d="M4 16L15 5" stroke="#e3f0e8" stroke-width="1.2" fill="none"/></svg></span>t</span></span><small class="tg">Admin Login</small></div>
+<label>Admin Mobile / Email</label><input id="u" placeholder="Admin ID" autocomplete="username">
+<label>Password</label><input id="p" type="password" placeholder="Password" autocomplete="current-password">
+<button class="pb" id="go" style="width:100%;margin-top:18px">Login</button>
+</div></div>
+
+<div id="app"><aside><div><span class="wm" role="img" aria-label="Himvait"><span class="g">H<span class="il">ı<svg class="lf" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18C1 8 8 1 19 1C19 12 12 19 2 18Z" fill="#6fae8f"/><path d="M4 16L15 5" stroke="#e3f0e8" stroke-width="1.2" fill="none"/></svg></span>m</span><span class="b">va<span class="il">ı<svg class="lf" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18C1 8 8 1 19 1C19 12 12 19 2 18Z" fill="#6fae8f"/><path d="M4 16L15 5" stroke="#e3f0e8" stroke-width="1.2" fill="none"/></svg></span>t</span></span><small class="tg">Admin Panel</small></div>
+<nav id="nv"><button data-s="dash" class="on">Dashboard</button><button data-s="cat">Categories</button><button data-s="prod">Products</button><button data-s="ban">Banners</button><button data-s="comp">Company Profile</button><button data-s="pol">Policies</button><button id="lo">Logout</button></nav></aside>
+<main>
+<div class="top"><h2 id="tt">Dashboard</h2></div>
+<div class="sc on" id="dash"><div class="st" id="stats"></div><p class="note">Orders, Customers, Reviews, Shipping, PDF aur Backup agle phase me judenge.</p></div>
+
+<div class="sc" id="cat"><div class="box" style="margin-bottom:14px"><div class="fm" style="grid-template-columns:1fr auto;align-items:end"><div><label>Nayi Category ka naam</label><input id="cn"></div><button class="pb" id="ca" style="margin-bottom:2px">+ Add Category</button></div></div><div class="box" id="cl2"></div><p class="note" style="margin-top:12px">Jis category me products hain use delete nahi kar sakte.</p></div>
+
+<div class="sc" id="prod"><div class="top" style="margin:0 0 12px"><span id="pcount"></span><button class="pb" id="np">+ Add Product</button></div>
+<div class="box" id="pf" style="display:none;margin-bottom:14px"><div class="fm">
+<div><label>Product Name *</label><input id="f_name"></div><div><label>Category *</label><select id="f_cat"></select></div>
+<div><label>HSN Code</label><input id="f_hsn"></div><div><label>GST Rate (%)</label><input id="f_gst" type="number" step="0.01"></div>
+<div><label>GST price me</label><select id="f_incl"><option value="1">Included</option><option value="0">Extra</option></select></div><div><label>Video URL</label><input id="f_video"></div></div>
+<div class="fm" style="margin-top:6px"><div><label>Short Description</label><textarea id="f_short"></textarea></div><div><label>Full Description</label><textarea id="f_full"></textarea></div><div><label>Features</label><textarea id="f_feat"></textarea></div><div><label>Benefits</label><textarea id="f_ben"></textarea></div><div><label>Uses</label><textarea id="f_use"></textarea></div><div><label>Specifications (har line me  Naam: Value)</label><textarea id="f_specs" placeholder="Height: 10 cm&#10;Material: Ceramic"></textarea></div></div>
+<label style="display:block;margin:12px 0 4px;color:var(--mute)">Images (maximum 10)</label><input type="file" id="f_img" multiple accept="image/*"><div id="imgp" class="tab" style="margin-top:8px;flex-wrap:wrap"></div>
+<label style="display:block;margin:12px 0 4px;color:var(--mute)">Variations (har ek ka alag SKU, stock, MRP, Retail aur Dealer price)</label><div id="vl"></div><button class="gh" id="nv2">+ Variation</button>
+<div style="margin:14px 0"><label><input type="checkbox" id="f_rt" checked style="width:auto"> Retail Catalogue me dikhao</label> &nbsp; <label><input type="checkbox" id="f_dl" checked style="width:auto"> Dealer Catalogue me dikhao</label> &nbsp; <label><input type="checkbox" id="f_act" checked style="width:auto"> Active</label></div>
+<button class="pb" id="sv">Save Product</button> <button class="gh" id="cx">Cancel</button></div>
+<div class="box tw"><table><tr><th>Product</th><th>Category</th><th>Variations</th><th>Retail</th><th>Dealer</th><th></th></tr><tbody id="pl"></tbody></table></div></div>
+
+<div class="sc" id="ban"><div class="box" style="margin-bottom:14px"><div class="fm"><div><label>Heading</label><input id="b_h"></div><div><label>Description</label><input id="b_d"></div><div><label>Link (jaise #prod)</label><input id="b_l" value="#prod"></div><div><label>Order number</label><input id="b_s" type="number" value="0"></div><div><label>Banner Image</label><input type="file" id="b_i" accept="image/*"></div></div><br><button class="pb" id="ba">+ Banner Add Karein</button></div><div class="box" id="bl"></div></div>
+
+<div class="sc" id="comp"><div class="box fm" id="cf"></div><br><button class="pb" id="cs">Save Profile</button></div>
+
+<div class="sc" id="pol"><div class="box"><div class="fm"><div><label>Page</label><select id="g_s"><option value="privacy">Privacy Policy</option><option value="terms">Terms &amp; Conditions</option><option value="shipping">Shipping Policy</option><option value="returns">Return &amp; Refund Policy</option><option value="cancellation">Cancellation Policy</option><option value="faq">FAQ</option></select></div><div><label>Title</label><input id="g_t"></div></div><label style="display:block;margin:12px 0 4px;color:var(--mute)">Poori policy (apne asli business rules ke hisaab se likhein)</label><textarea id="g_b" style="min-height:220px"></textarea><br><br><button class="pb" id="gs">Save</button></div></div>
+</main></div>
+<div class="toast" id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+var HV=window.HV||{},sb=supabase.createClient(HV.url,HV.key),$=function(i){return document.getElementById(i)};
+var T={dash:'Dashboard',cat:'Categories',prod:'Products',ban:'Banners',comp:'Company Profile',pol:'Policies'};
+var EDIT=null,OLDV=[],IMGS=[],VARS=[],CATS=[],PRODS=[];
+function toast(t){var s=$('ts');s.textContent=t;s.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){s.style.display='none'},2600)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var x=parseFloat(v);return isNaN(x)?null:x}
+function tx(i){return $(i).value.trim()||null}
+async function isAdmin(){var r=await sb.rpc('is_admin');return r.data===true}
+async function enter(){$('lg').style.display='none';$('app').className='on';await loadAll()}
+$('go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('u').value.trim(),password:$('p').value});if(r.error){toast('Login galat hai');return}if(!(await isAdmin())){await sb.auth.signOut();toast('Ye account Admin nahi hai');return}enter()};
+$('lo').onclick=async function(){await sb.auth.signOut();location.reload()};
+(async function(){var s=await sb.auth.getSession();if(s.data.session&&await isAdmin())enter()})();
+$('nv').onclick=function(e){var s=e.target.dataset.s;if(!s)return;[].forEach.call(document.querySelectorAll('.sc'),function(x){x.className='sc'});$(s).className='sc on';[].forEach.call($('nv').children,function(b){b.className=b.dataset.s===s?'on':''});$('tt').textContent=T[s]};
+async function loadAll(){await Promise.all([stats(),loadCats()]);await Promise.all([loadProds(),loadBan(),loadComp(),loadPol()])}
+async function cnt(t,f){var q=sb.from(t).select('*',{count:'exact',head:true});if(f)q=f(q);var r=await q;return r.count||0}
+async function stats(){var a=await Promise.all([cnt('products'),cnt('categories'),cnt('banners'),cnt('profiles')]);$('stats').innerHTML=[['Products',a[0]],['Categories',a[1]],['Banners',a[2]],['Customers',a[3]]].map(function(x){return '<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('')}
+/* categories */
+async function loadCats(){var r=await sb.from('categories').select('*').order('sort').order('name');CATS=r.data||[];var p=await sb.from('products').select('category_id');var c={};(p.data||[]).forEach(function(x){c[x.category_id]=(c[x.category_id]||0)+1});
+$('cl2').innerHTML=CATS.map(function(x){return '<div class="row"><span><b>'+esc(x.name)+'</b><br><small>'+(c[x.id]||0)+' products</small></span><button class="gh" data-cd="'+x.id+'">Delete</button></div>'}).join('')||'<p>Abhi koi category nahi hai.</p>';
+$('f_cat').innerHTML=CATS.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')}
+$('ca').onclick=async function(){var v=$('cn').value.trim();if(!v){toast('Category ka naam likhein');return}var r=await sb.from('categories').insert({name:v});if(r.error){toast(r.error.code==='23505'?'Ye category pehle se hai':'Save nahi hui');return}$('cn').value='';toast('Category add ho gayi');loadCats();stats()};
+$('cl2').onclick=async function(e){var id=e.target.dataset.cd;if(!id||!confirm('Is category ko delete karein?'))return;var r=await sb.from('categories').delete().eq('id',id);if(r.error){toast(r.error.code==='23503'?'Is category me products hain – pehle unhe doosri category me daalein':'Delete nahi hui');return}toast('Category delete ho gayi');loadCats();stats()};
+/* products */
+async function loadProds(){var r=await sb.from('products').select('*,variations(*)').order('created_at',{ascending:false});PRODS=r.data||[];var ids=[];PRODS.forEach(function(p){p.variations.forEach(function(v){ids.push(v.id)})});
+var pr={r:{},d:{}};if(ids.length){var a=await Promise.all([sb.from('prices_retail').select('*').in('variation_id',ids),sb.from('prices_dealer').select('*').in('variation_id',ids)]);(a[0].data||[]).forEach(function(x){pr.r[x.variation_id]=x.price});(a[1].data||[]).forEach(function(x){pr.d[x.variation_id]=x.price})}
+PRODS.forEach(function(p){p.variations.forEach(function(v){v.rt=pr.r[v.id];v.dl=pr.d[v.id]})});
+var cn={};CATS.forEach(function(c){cn[c.id]=c.name});$('pcount').textContent=PRODS.length+' products';
+$('pl').innerHTML=PRODS.map(function(p){var rt=p.variations.map(function(v){return v.rt}).filter(function(x){return x!=null}),dl=p.variations.map(function(v){return v.dl}).filter(function(x){return x!=null});return '<tr><td>'+esc(p.name)+(p.active?'':' <small>(inactive)</small>')+'</td><td>'+esc(cn[p.category_id]||'')+'</td><td>'+p.variations.length+'</td><td>'+(rt.length?'₹'+Math.min.apply(0,rt):'—')+'</td><td>'+(dl.length?'₹'+Math.min.apply(0,dl):'—')+'</td><td><button class="gh" data-pe="'+p.id+'">Edit</button> <button class="gh" data-pd="'+p.id+'">Delete</button></td></tr>'}).join('')}
+function vrows(){$('vl').innerHTML=VARS.map(function(v,i){return '<div class="vr" data-i="'+i+'"><input data-k="label" placeholder="Variation (Red / Large)" value="'+esc(v.label)+'"><input data-k="sku" placeholder="SKU" value="'+esc(v.sku)+'"><input data-k="mrp" type="number" placeholder="MRP" value="'+esc(v.mrp)+'"><input data-k="rt" type="number" placeholder="Retail Price" value="'+esc(v.rt)+'"><input data-k="dl" type="number" placeholder="Dealer Price" value="'+esc(v.dl)+'"><input data-k="stock" type="number" placeholder="Stock" value="'+esc(v.stock)+'"><button class="gh" data-vx="'+i+'">✕</button></div>'}).join('')}
+$('vl').oninput=function(e){var r=e.target.closest('.vr');if(r&&e.target.dataset.k)VARS[+r.dataset.i][e.target.dataset.k]=e.target.value};
+$('vl').onclick=function(e){var i=e.target.dataset.vx;if(i===undefined)return;VARS.splice(+i,1);vrows()};
+$('nv2').onclick=function(){VARS.push({label:'',sku:'',mrp:'',rt:'',dl:'',stock:0});vrows()};
+function imgp(){$('imgp').innerHTML=IMGS.map(function(u,i){return '<div style="position:relative"><img src="'+esc(u)+'" style="width:70px;height:70px;object-fit:cover;border-radius:8px"><button class="gh" data-ix="'+i+'" style="position:absolute;top:-6px;right:-6px;padding:0 7px">✕</button></div>'}).join('')}
+$('imgp').onclick=function(e){var i=e.target.dataset.ix;if(i===undefined)return;IMGS.splice(+i,1);imgp()};
+async function upload(files,folder){var out=[],ok={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};for(var i=0;i<files.length;i++){var f=files[i],ext=ok[f.type];if(!ext){toast('Sirf JPG, PNG, WEBP ya GIF image chalegi');continue}if(f.size>5*1024*1024){toast('Image 5 MB se chhoti honi chahiye');continue}var path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;var r=await sb.storage.from('media').upload(path,f,{contentType:f.type});if(r.error){toast('Upload nahi hua');continue}out.push(sb.storage.from('media').getPublicUrl(path).data.publicUrl)}return out}
+$('f_img').onchange=async function(e){if(IMGS.length+e.target.files.length>10){toast('Maximum 10 images');e.target.value='';return}toast('Upload ho raha hai…');var u=await upload(e.target.files,'products');IMGS=IMGS.concat(u);imgp();e.target.value=''};
+function openForm(p){EDIT=p?p.id:null;$('pf').style.display='block';
+var m={f_name:'name',f_hsn:'hsn',f_gst:'gst_rate',f_video:'video_url',f_short:'short_desc',f_full:'full_desc',f_feat:'features',f_ben:'benefits',f_use:'uses'};
+Object.keys(m).forEach(function(k){$(k).value=p&&p[m[k]]!=null?p[m[k]]:''});
+$('f_cat').value=p?p.category_id:(CATS[0]&&CATS[0].id)||'';$('f_incl').value=p&&!p.gst_inclusive?'0':'1';
+$('f_specs').value=p?Object.keys(p.specs||{}).map(function(k){return k+': '+p.specs[k]}).join('\n'):'';
+$('f_rt').checked=p?p.show_retail:true;$('f_dl').checked=p?p.show_dealer:true;$('f_act').checked=p?p.active:true;
+IMGS=p?(p.images||[]).slice():[];VARS=p?p.variations.map(function(v){return {id:v.id,label:v.label,sku:v.sku,mrp:v.mrp,rt:v.rt,dl:v.dl,stock:v.stock}}):[{label:'',sku:'',mrp:'',rt:'',dl:'',stock:0}];
+OLDV=p?p.variations.map(function(v){return v.id}):[];imgp();vrows();$('pf').scrollIntoView({behavior:'smooth'})}
+$('np').onclick=function(){if(!CATS.length){toast('Pehle Categories me ek category banayein');return}openForm(null)};
+$('cx').onclick=function(){$('pf').style.display='none'};
+$('pl').onclick=async function(e){var d=e.target.dataset;if(d.pe){openForm(PRODS.filter(function(p){return p.id===d.pe})[0])}if(d.pd&&confirm('Ye product delete karein?')){var r=await sb.from('products').delete().eq('id',d.pd);if(r.error){toast('Delete nahi hua (order me use hua hoga). Isse Inactive kar dein.');return}toast('Product delete ho gaya');loadProds();stats()}};
+$('sv').onclick=async function(){
+var name=tx('f_name');if(!name){toast('Product ka naam likhein');return}if(!$('f_cat').value){toast('Category chunein');return}
+var vs=VARS.filter(function(v){return String(v.label).trim()||v.mrp!==''});if(!vs.length){toast('Kam se kam ek variation bharein');return}
+for(var i=0;i<vs.length;i++){var v=vs[i];if(!String(v.label).trim()||num(v.mrp)==null||num(v.rt)==null||num(v.dl)==null){toast('Har variation me naam, MRP, Retail aur Dealer price zaroori hai');return}}
+var sp={};$('f_specs').value.split('\n').forEach(function(l){var k=l.indexOf(':');if(k>0&&l.slice(k+1).trim())sp[l.slice(0,k).trim()]=l.slice(k+1).trim()});
+var row={name:name,category_id:$('f_cat').value,short_desc:tx('f_short'),full_desc:tx('f_full'),features:tx('f_feat'),benefits:tx('f_ben'),uses:tx('f_use'),specs:sp,images:IMGS,video_url:tx('f_video'),hsn:tx('f_hsn'),gst_rate:num($('f_gst').value),gst_inclusive:$('f_incl').value==='1',show_retail:$('f_rt').checked,show_dealer:$('f_dl').checked,active:$('f_act').checked};
+var r=EDIT?await sb.from('products').update(row).eq('id',EDIT).select().single():await sb.from('products').insert(row).select().single();
+if(r.error){toast('Product save nahi hua');return}var pid=r.data.id,rt=[],dl=[];
+var keep=vs.filter(function(v){return v.id}).map(function(v){return v.id}),rem=OLDV.filter(function(id){return keep.indexOf(id)<0});
+if(rem.length){var d=await sb.from('variations').delete().in('id',rem);if(d.error)toast('Kuch variations delete nahi hui (order me use hui hain)')}
+for(var j=0;j<vs.length;j++){var x=vs[j],vr={product_id:pid,label:x.label.trim(),sku:x.sku?String(x.sku).trim():null,mrp:num(x.mrp),stock:parseInt(x.stock)||0};
+var q=x.id?await sb.from('variations').update(vr).eq('id',x.id).select().single():await sb.from('variations').insert(vr).select().single();
+if(q.error){toast(q.error.code==='23505'?'SKU "'+vr.sku+'" pehle se use me hai':'Variation save nahi hui');return}
+rt.push({variation_id:q.data.id,price:num(x.rt)});dl.push({variation_id:q.data.id,price:num(x.dl)})}
+var a=await Promise.all([sb.from('prices_retail').upsert(rt,{onConflict:'variation_id'}),sb.from('prices_dealer').upsert(dl,{onConflict:'variation_id'})]);
+if(a[0].error||a[1].error){toast('Price save nahi hue');return}
+toast('Product save ho gaya');$('pf').style.display='none';loadProds();loadCats();stats()};
+/* banners */
+async function loadBan(){var r=await sb.from('banners').select('*').order('sort');$('bl').innerHTML=(r.data||[]).map(function(b){return '<div class="row">'+(b.image_url?'<img class="th" src="'+esc(b.image_url)+'" style="object-fit:cover">':'')+'<span><b>'+esc(b.heading||'(heading nahi)')+'</b><br><small>'+esc(b.description||'')+' · Link: '+esc(b.link||'')+' · Order '+b.sort+'</small></span><label><input type="checkbox" data-ba="'+b.id+'" '+(b.active?'checked':'')+' style="width:auto"> Active</label><button class="gh" data-bd="'+b.id+'">Delete</button></div>'}).join('')||'<p>Abhi koi banner nahi hai.</p>'}
+$('ba').onclick=async function(){var f=$('b_i').files,u=f.length?await upload(f,'banners'):[];var r=await sb.from('banners').insert({heading:tx('b_h'),description:tx('b_d'),link:tx('b_l')||'#prod',sort:parseInt($('b_s').value)||0,image_url:u[0]||null,active:true});if(r.error){toast('Banner save nahi hua');return}['b_h','b_d','b_i'].forEach(function(i){$(i).value=''});toast('Banner add ho gaya');loadBan();stats()};
+$('bl').onclick=async function(e){var d=e.target.dataset;if(d.bd&&confirm('Banner delete karein?')){await sb.from('banners').delete().eq('id',d.bd);loadBan();stats()}if(d.ba){await sb.from('banners').update({active:e.target.checked}).eq('id',d.ba);toast('Update ho gaya')}};
+/* company profile */
+var CF=[['name','Company Name'],['brand','Brand Name'],['tagline','Tagline'],['address','Full Address'],['mobile','Mobile Number'],['whatsapp','WhatsApp Number (country code ke saath, jaise 91XXXXXXXXXX)'],['email','Email'],['gstin','GSTIN'],['hours','Business Hours'],['map','Google Map Link'],['social','Social Media Links'],['about','Business Description']];
+async function loadComp(){var r=await sb.from('settings').select('value').eq('key','public_company').maybeSingle();var c=(r.data&&r.data.value)||{};$('cf').innerHTML=CF.map(function(f){return '<div><label>'+f[1]+'</label><input id="c_'+f[0]+'" value="'+esc(c[f[0]]||(f[0]==='name'?'MATOSHREET ENTERPRISES':f[0]==='brand'?'Himvait':''))+'"></div>'}).join('')}
+$('cs').onclick=async function(){var v={};CF.forEach(function(f){v[f[0]]=$('c_'+f[0]).value.trim()});var r=await sb.from('settings').upsert({key:'public_company',value:v});toast(r.error?'Save nahi hua':'Profile save ho gayi')};
+/* policies */
+var POL={};async function loadPol(){var r=await sb.from('pages').select('*');(r.data||[]).forEach(function(p){POL[p.slug]=p});fillPol()}
+function fillPol(){var p=POL[$('g_s').value]||{};$('g_t').value=p.title||$('g_s').options[$('g_s').selectedIndex].text;$('g_b').value=p.body||''}
+$('g_s').onchange=fillPol;
+$('gs').onclick=async function(){var s=$('g_s').value,r=await sb.from('pages').upsert({slug:s,title:$('g_t').value.trim()||s,body:$('g_b').value});if(!r.error)POL[s]={slug:s,title:$('g_t').value,body:$('g_b').value};toast(r.error?'Save nahi hua':'Page save ho gaya')};
+</script></body></html>
