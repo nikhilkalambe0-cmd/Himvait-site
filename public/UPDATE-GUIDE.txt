@@ -1,0 +1,6 @@
+HAR NAYE UPDATE KE LIYE (hamesha yahi 4 kadam)
+1. Supabase me agar zip me nayi .sql file ho, to use SQL Editor me ek baar Run karein.
+2. Zip extract karein. GitHub repository me "Add file > Upload files" se `functions` aur `public` folders aur baaki files drag karke daalein (purani files apne aap badal jati hain). Commit changes dabayein.
+3. 1-2 minute baad Cloudflare apne aap naya version live kar deta hai.
+4. Browser me Ctrl + F5 dabakar refresh karein.
+Admin panel ke neeche-baayein "Version" likha hota hai, usse pata chalta hai ki kaun sa version chal raha hai.
