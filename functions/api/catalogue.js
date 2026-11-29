@@ -1,5 +1,7 @@
 // GET /api/catalogue?type=retail|dealer  – returns ONLY the price list (and offers) of the requested type
 import { J, db } from '../_lib.js';
+// Policy text may contain [[RETAIL]]...[[/RETAIL]] and [[DEALER]]...[[/DEALER]] blocks; each catalogue gets only its own.
+const strip = (t, type) => { const other = type === 'dealer' ? 'RETAIL' : 'DEALER', mine = type === 'dealer' ? 'DEALER' : 'RETAIL'; return String(t || '').replace(new RegExp('\\[\\[' + other + '\\]\\][\\s\\S]*?\\[\\[/' + other + '\\]\\]', 'g'), '').replace(new RegExp('\\[\\[/?' + mine + '\\]\\]', 'g'), '').trim(); };
 export async function onRequestGet({ request, env }) {
   const type = new URL(request.url).searchParams.get('type');
   if (type !== 'retail' && type !== 'dealer') return J({ error: 'bad type' }, 400);
@@ -26,6 +28,6 @@ export async function onRequestGet({ request, env }) {
     settings.public_ticker = dealer ? ((dt[0] && dt[0].value) || []) : (settings.public_ticker_retail || []);
     delete settings.public_ticker_retail;
     const payment = { razorpay: !dealer && !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET) };
-    return new Response(JSON.stringify({ categories, products, banners, settings, pages, reviews, payment }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=10' } });
+    return new Response(JSON.stringify({ categories, products, banners, settings, pages: pages.map(g => ({ ...g, title: strip(g.title, type), body: strip(g.body, type) })), reviews, payment }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=10' } });
   } catch (e) { console.error(e); return J({ error: 'server error' }, 500); }
 }

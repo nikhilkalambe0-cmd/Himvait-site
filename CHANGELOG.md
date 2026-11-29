@@ -1,14 +1,13 @@
 # Changelog
 
-## v1.2
-Dealer MOQ and quantity-slab prices, Reorder, Catalogue PDF (Retail / Dealer / by category), CSV bulk product upload, invoice print (CGST/SGST or IGST), PIN code delivery check (+ blocked PIN prefixes, estimated delivery time), photo reviews, My Reviews, related products, Razorpay online payment (Retail, optional).
-Files changed vs v1.1: functions/ (catalogue, order, review, account, pay-verify), public/retail, public/dealer, public/manage-himvait-k7q, public/logo.png, update-v1.2.sql.
+## v1.4
+Colourful animated catalogue (hero, rainbow banner, gradient cards, confetti, wishlist, "Surprise me").
+Return rules: 36 hours, "unused and in original packing" confirmation, photo or video proof for damaged / wrong products, who pays return shipping (set by admin), dealers get replacement only for damaged / wrong products, cancellation until shipped.
+Store credit wallet (refund as credit, used automatically at checkout), coupons, minimum order value, COD limit, dealer discount %, quote request, notify-me for out-of-stock products.
+Policy pages can show different text to Retail and Dealer ([[RETAIL]] / [[DEALER]] markers).
+Files changed vs v1.3: functions/ (order, return, cancel, contact, account, catalogue, _lib, new coupon), public/*, update-v1.4.sql.
 
-## v1.1
-Customer register/login, cart, checkout (COD / UPI), my orders, reviews, sort, badges, WhatsApp share. Admin orders, customers, reviews, settings, backup, image compression, low stock.
-
-## v1.0
-Retail and Dealer catalogues, admin basics.
+## v1.3  Returns, cancellation, contact, tracking, reports.   ## v1.2  MOQ, quantity prices, PDF, bulk upload, invoice, Razorpay.   ## v1.1  Login, cart, orders.   ## v1.0  Catalogues + admin.
 
 ## Planned next
-Spam protection (Turnstile) on registration, more reports, coupons.
+Dealer account statement (khata), staff logins, wishlist sync across devices.
