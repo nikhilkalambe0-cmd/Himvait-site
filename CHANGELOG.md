@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5
+Banner shows the full image (no cropping) on mobile and desktop; compact header (Wishlist / Login / Cart in one row, search below on mobile); removed the trust strip; categories are now a swipe slider with arrows and gentle auto-slide. Only public/retail and public/dealer index.html changed.
+
 ## v1.4
 Colourful animated catalogue (hero, rainbow banner, gradient cards, confetti, wishlist, "Surprise me").
 Return rules: 36 hours, "unused and in original packing" confirmation, photo or video proof for damaged / wrong products, who pays return shipping (set by admin), dealers get replacement only for damaged / wrong products, cancellation until shipped.
