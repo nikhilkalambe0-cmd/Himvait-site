@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.7
+Home page products show 2 per row on mobile (Meesho style). Only public/retail and public/dealer index.html changed.
+
+## v1.6
+Product opens as a full page (no popup): swipe gallery with zoom, price / discount, variation chips, sticky Add to Cart + Buy Now bar on mobile, Share button (phone share sheet or copy link) + WhatsApp, delivery check, description / reviews, then "Similar products" and "More to explore" grids. Browser Back works. Banner heading now sits in a dark box so it is readable on any image. Fixed product cards overflowing on narrow screens. Only public/retail and public/dealer index.html changed.
+
 ## v1.5
 Banner shows the full image (no cropping) on mobile and desktop; compact header (Wishlist / Login / Cart in one row, search below on mobile); removed the trust strip; categories are now a swipe slider with arrows and gentle auto-slide. Only public/retail and public/dealer index.html changed.
 
