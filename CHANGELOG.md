@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.9
+Offer strip on home (edit offers in public/config.js), Recently viewed (home + product page), green "Order on WhatsApp" button (product page sends product name, variation, price and link), golden shine on the Himvait name, soft glow on the HV emblem, small leaf falls from the logo every few seconds. Files changed: public/config.js, public/retail/index.html, public/dealer/index.html.
+
+## v1.8
+Logo: the two "i" letters were invisible (fixed), leaves grow in on load and keep swaying (also when the phone has reduce-motion on), brand is bigger, tagline visible on mobile; header icons (wishlist / login / cart) are compact circles with count badges. Only public/retail and public/dealer index.html changed.
+
 ## v1.7
 Home page products show 2 per row on mobile (Meesho style). Only public/retail and public/dealer index.html changed.
 
