@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.10
+Each variation can have its own name, images, description, features, benefits, uses, specifications and video (admin: Products > Variations > "Details"). The product page switches gallery, title, description and details when a variation is chosen; anything left blank falls back to the main product. NEW SQL: update-v1.10.sql (run once in Supabase). Files changed: update-v1.10.sql, functions/api/catalogue.js, public/retail, public/dealer, public/manage-himvait-k7q.
+
 ## v1.9
 Offer strip on home (edit offers in public/config.js), Recently viewed (home + product page), green "Order on WhatsApp" button (product page sends product name, variation, price and link), golden shine on the Himvait name, soft glow on the HV emblem, small leaf falls from the logo every few seconds. Files changed: public/config.js, public/retail/index.html, public/dealer/index.html.
 

@@ -10,3 +10,4 @@ Optional   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID | CALLMEBOT_PHONE + CALLMEBOT_K
 
 ## Database
 Run update-v1.4.sql once in Supabase > SQL Editor (safe to run again).
+Then run update-v1.10.sql once (variation-wise name / images / details).

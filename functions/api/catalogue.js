@@ -6,13 +6,14 @@ export async function onRequestGet({ request, env }) {
   const type = new URL(request.url).searchParams.get('type');
   if (type !== 'retail' && type !== 'dealer') return J({ error: 'bad type' }, 400);
   const dealer = type === 'dealer', q = db(env), flag = dealer ? 'show_dealer' : 'show_retail', ptab = dealer ? 'prices_dealer' : 'prices_retail';
-  const base = 'id,category_id,name,short_desc,full_desc,features,benefits,uses,specs,images,video_url,hsn,gst_rate,gst_inclusive,variations(id,label,sku,mrp,stock,hsn,gst_rate)';
+  const vbase = 'variations(id,label,sku,mrp,stock,hsn,gst_rate)', vext = 'variations(id,label,sku,mrp,stock,hsn,gst_rate,title,images,full_desc,features,benefits,uses,specs,video_url)';
+  const cols = (v) => 'id,category_id,name,short_desc,full_desc,features,benefits,uses,specs,images,video_url,hsn,gst_rate,gst_inclusive,' + v;
   const pq = (c) => 'products?select=' + c + '&active=eq.true&' + flag + '=eq.true&order=created_at.desc';
   const rq = (c) => 'reviews?select=' + c + '&status=eq.approved&order=created_at.desc&limit=300';
   try {
     const [categories, prods, banners, sets, pages, pr, reviews, dt, slabs] = await Promise.all([
       q('categories?select=id,name,image_url&order=sort.asc,name.asc').catch(() => q('categories?select=id,name&order=sort.asc,name.asc')),
-      q(pq(base + ',badge' + (dealer ? ',moq' : ''))).catch(() => q(pq(base))),
+      q(pq(cols(vext) + ',badge' + (dealer ? ',moq' : ''))).catch(() => q(pq(cols(vbase) + ',badge' + (dealer ? ',moq' : '')))).catch(() => q(pq(cols(vbase)))),
       q('banners?select=heading,description,image_url,link&active=eq.true&order=sort.asc'),
       q('settings?select=key,value&key=like.public_*'),
       q('pages?select=slug,title,body'),
