@@ -367,9 +367,9 @@ body.pdp .wa{bottom:84px}body.pdp .toast{bottom:84px}
 .wm .b{background-image:linear-gradient(105deg,#7589cf 36%,#ffcf7a 50%,#7589cf 64%)}
 .hd .logo img{animation:emg 6s ease-in-out 1.5s infinite}
 @keyframes emg{0%,70%,100%{filter:none}85%{filter:brightness(1.16) drop-shadow(0 0 7px rgba(255,190,130,.9))}}
-.fl{position:absolute;pointer-events:none;z-index:5;transform-origin:center;animation:lfall 2.8s ease-in forwards}
+.lfd{position:absolute;pointer-events:none;z-index:5;transform-origin:center;animation:lfall 2.8s ease-in forwards}
 @keyframes lfall{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}12%{opacity:.95}35%{transform:translate(10px,16px) rotate(50deg) scale(.7)}65%{transform:translate(-6px,32px) rotate(110deg) scale(.7)}100%{opacity:0;transform:translate(8px,52px) rotate(170deg) scale(.7)}}
-@media (prefers-reduced-motion:reduce){.wm .g,.wm .b{animation:shn 5s ease-in-out infinite!important}.hd .logo img{animation:emg 6s ease-in-out infinite!important}.fl{animation:lfall 2.8s ease-in forwards!important}}
+@media (prefers-reduced-motion:reduce){.wm .g,.wm .b{animation:shn 5s ease-in-out infinite!important}.hd .logo img{animation:emg 6s ease-in-out infinite!important}.lfd{animation:lfall 2.8s ease-in forwards!important}}
 .offer{display:none;align-items:center;position:relative;background:linear-gradient(90deg,#fff1cf,#ffdce4);color:#4a2f00;font-size:13.5px;font-weight:700;border-bottom:1px solid rgba(0,0,0,.06);padding:0 40px}
 #ofm{position:relative;flex:1;height:34px;overflow:hidden}
 .om{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;transform:translateY(60%);transition:opacity .5s,transform .5s;color:inherit;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -707,7 +707,7 @@ $('ofx').onclick=function(){el.style.display='none';try{sessionStorage.setItem('
 $('wa').addEventListener('click',function(){var n=waNum();if(!n)return;var t='Hi Himvait, I want to place an order.';if(PID&&PP){var v=PP.variations[selK]||{};t='Hi Himvait, I want to order: '+PP.name+(PP.variations.length>1&&v.label?' ('+v.label+')':'')+(v.price?' – '+inr(v.price):'')+'\n'+location.origin+'/'+T+'/p/'+PP.id}this.href='https://wa.me/'+n+'?text='+encodeURIComponent(t)});
 (function(){var lg=document.querySelector('header .logo');if(!lg)return;var n=0;
 function drop(){if(document.hidden)return;var l=lg.querySelectorAll('.lf');if(!l.length)return;var s=l[n++%l.length],a=s.getBoundingClientRect(),r=lg.getBoundingClientRect();if(!a.width)return;
-var c=s.cloneNode(true);c.setAttribute('class','fl');c.style.cssText='left:'+(a.left-r.left)+'px;top:'+(a.top-r.top+a.height*.6)+'px;width:'+a.width+'px;height:'+a.height+'px';c.addEventListener('animationend',function(){c.remove()});lg.appendChild(c)}
+var c=s.cloneNode(true);c.setAttribute('class','lfd');c.style.cssText='left:'+(a.left-r.left)+'px;top:'+(a.top-r.top+a.height*.6)+'px;width:'+a.width+'px;height:'+a.height+'px';c.addEventListener('animationend',function(){c.remove()});lg.appendChild(c)}
 setTimeout(function loop(){drop();setTimeout(loop,7000+Math.random()*4000)},4500)})();
 </script>
 </body></html>

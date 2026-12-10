@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.11
+Fixed: login / create account / forgot password boxes were not visible (class name clash with the falling-leaf effect from v1.9). Only public/retail and public/dealer index.html changed.
+
 ## v1.10
 Each variation can have its own name, images, description, features, benefits, uses, specifications and video (admin: Products > Variations > "Details"). The product page switches gallery, title, description and details when a variation is chosen; anything left blank falls back to the main product. NEW SQL: update-v1.10.sql (run once in Supabase). Files changed: update-v1.10.sql, functions/api/catalogue.js, public/retail, public/dealer, public/manage-himvait-k7q.
 
